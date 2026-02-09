@@ -9,17 +9,14 @@ import { CommonModule } from '@angular/common';
   styleUrl: './homepage.scss',
 })
 export class Homepage implements OnInit {
-  public flatsData: any;
+  public flatsData = [];
 
   constructor(private googleSheetService: GoogleSheetService) {}
 
   ngOnInit() {
-    try {
-      this.googleSheetService.getFlatsData().then((data) => {
-        this.flatsData = data.flatNumber;
-      });
-    } catch (error) {
-      console.error('Error loading flats data:', error);
-    }
+    this.googleSheetService.getFlatsData().then((data: any) => {
+      this.flatsData = data.flatNumber;
+      console.log(this.flatsData);
+    });
   }
 }
